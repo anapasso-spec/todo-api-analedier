@@ -67,6 +67,6 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 ## Reflexão final
 
-- **O que aprendi:** _(preencher)_
-- **O que foi mais difícil:** _(preencher)_
-- **O que eu faria diferente:** _(preencher)_
+- **O que aprendi:** Aprendi a relacionar tabelas no banco de dados usando chave estrangeira (FOREIGN KEY), trazer dados combinados com LEFT JOIN e tratar erros específicos do MySQL e de sintaxe JSON (como 400 e 409) no middleware global.
+- **O que foi mais difícil:**Garantir que as consultas SQL com JOIN especificassem a tabela correta no WHERE (tarefas.id) para evitar ambiguidade e organizar o middleware tratarErros.js sem duplicar blocos de código.
+- **O que eu faria diferente:** Testaria as rotas de erro no cliente HTTP logo após cada alteração no código e revisaria o arquivo inteiro antes de salvar para evitar sobras de código antigo.
