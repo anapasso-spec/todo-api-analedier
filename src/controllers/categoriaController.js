@@ -25,6 +25,25 @@ async function criar(req, res) {
   res.status(201).json(novaCategoria);
 }
 
+async function atualizar(req, res) {
+  const erro = categoriaService.validarCategoria(req.body);
+  if (erro) {
+    res.status(400).json({ erro: erro });
+    return;
+  }
+
+  const categoriaAtualizada = await categoriaService.atualizarCategoria(
+    req.params.id,
+    req.body
+  );
+  if (!categoriaAtualizada) {
+    res.status(404).json({ erro: "Categoria nao encontrada" });
+    return;
+  }
+
+  res.status(200).json(categoriaAtualizada);
+}
+
 async function deletar(req, res) {
   const apagou = await categoriaService.deletarCategoria(req.params.id);
   if (!apagou) {
@@ -38,5 +57,6 @@ module.exports = {
   listar,
   buscarPorId,
   criar,
+  atualizar,
   deletar,
 };
