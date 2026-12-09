@@ -5,4 +5,7 @@ const validarId = require("../middlewares/validarId");
 
 router.get("/", tarefaController.listar);
 
+router.get("/", tarefaController.listar);
+router.get("/:id", validarId, tarefaController.buscarPorId);
+
 module.exports = router;
